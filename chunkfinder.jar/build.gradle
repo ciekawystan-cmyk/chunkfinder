@@ -1,0 +1,20 @@
+plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
+
+def apis = ['1.21.4': '0.119.4+1.21.4', '1.21.11': '0.141.3+1.21.11']
+version = "1.0.0+${mc}"
+base { archivesName = 'chunkfinder' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${apis[mc]}"
+}
+
+processResources {
+    def mcVersion = mc
+    inputs.property 'mc', mcVersion
+    filesMatching('fabric.mod.json') { expand 'mc': mcVersion }
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }

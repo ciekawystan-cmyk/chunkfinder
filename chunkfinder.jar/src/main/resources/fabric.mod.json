@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkfinder",
+  "version": "1.0.0",
+  "name": "ChunkFinder",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.chunkfinder.ChunkFinder"] },
+  "depends": { "minecraft": "${mc}", "fabricloader": ">=0.16.0", "fabric-api": "*" }
+}
